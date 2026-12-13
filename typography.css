@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Better yMusic Inter";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/Inter.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Better yMusic Inter";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/Inter-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html, body, body :where(*), input::placeholder, textarea::placeholder {
+  font-family: "Better yMusic Inter", "Segoe UI", Arial, sans-serif !important;
+  font-variation-settings: "opsz" 14 !important;
+}
+
+/* Page and section headings, including linked titles. */
+:is(main, [role="main"]) :is(h1, h2, h3, [role="heading"]),
+:is(main, [role="main"]) :is(h1, h2, h3, [role="heading"]) :is(a, span) {
+  font-weight: 800 !important;
+  letter-spacing: -.04em !important;
+}
+
+/* Inter Display for the wave headline and synced lyrics from either provider. */
+[data-better-ymusic-centered],
+[data-better-ymusic-centered] *,
+[class*="VibePage_meta__"][data-better-ymusic-wave]::after,
+[class*="FullscreenPlayerDesktopContent_additionalContent__"] [class*="SyncLyricsScroller_root__"],
+[class*="FullscreenPlayerDesktopContent_additionalContent__"] [class*="SyncLyricsScroller_root__"] * {
+  font-variation-settings: "opsz" 32 !important;
+}

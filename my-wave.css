@@ -1,0 +1,110 @@
+/* Keep the player layout while hiding the artist portrait. */
+[class*="VibePage_root__"] [class*="VibePage_artistCover__"] {
+  visibility: hidden !important;
+}
+
+/* The promotion below the player rotates between different offers. */
+[class*="VibePage_playerBlock__"] [class*="VibePage_words__"]:has([class*="WordsCard_root__"]) {
+  display: none !important;
+}
+
+/* Hide the selected entries without leaving empty rows in the navigation. */
+aside[class*="Navbar_root__"] nav[aria-label="Главное меню"] li:has(
+  a:is([href="/plus"], [href="/non-music"])
+) {
+  display: none !important;
+}
+
+aside[class*="Navbar_root__"] nav [href="/settings"][aria-current="page"],
+aside[class*="Navbar_root__"] nav [href="/settings"][aria-current="page"] :is(svg, span) {
+  color: #fff !important;
+}
+
+/* Hide the desktop download and profile widgets in either sidebar layout. */
+aside[class*="Navbar_root__"] [class*="NavbarDesktopAnimatedBar_root__"]:has(
+  [aria-label="Скачать приложение для Windows"]
+),
+aside[class*="Navbar_root__"] [aria-label="Скачать приложение для Windows"],
+aside[class*="Navbar_root__"] [class*="NavbarDesktopUserWidget_userProfileContainer__"] {
+  display: none !important;
+}
+
+/* Position the native artist links in the space above the time bar. */
+[class*="VibePage_meta__"] [class*="VibePage_textContainer__"][data-better-ymusic-centered] {
+  position: absolute !important;
+  inset: auto 0 auto !important;
+  top: var(--better-ymusic-caption-top) !important;
+  width: 100%;
+  height: auto !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+[data-better-ymusic-centered] [class*="VibePage_dynamicArtists__"] {
+  align-items: center !important;
+  justify-content: center;
+}
+
+[data-better-ymusic-centered],
+[class*="VibePage_meta__"][data-better-ymusic-wave]::after {
+  color: white;
+  font-size: clamp(2rem, 9cqw, 6.5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.04em !important;
+}
+
+/* The native artist component sets its own fitted text size. */
+[data-better-ymusic-centered] [class*="VibePage_dynamicArtists__"],
+[data-better-ymusic-centered] [class*="VibePage_dynamicArtists__"] * {
+  color: inherit;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+[data-better-ymusic-wave] [class*="VibePage_textContainer__"] > * {
+  display: none !important;
+}
+
+[class*="VibePage_meta__"][data-better-ymusic-wave]:not(:has([class*="VibePage_entityMeta__"][inert]))::after {
+  position: absolute;
+  top: var(--better-ymusic-wave-top);
+  inset-inline: var(--ym-spacer-size-xxl) var(--ym-spacer-size-xxxxxl);
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+  content: "Моя волна";
+}
+
+/* Hide the cover only in the My Wave player. */
+[class*="VibePage_player__"] [class*="VibePage_albumCover__"] {
+  display: none !important;
+}
+
+[class*="VibePage_entityMetaBody__"]:not([class*="entityMetaBody_hidden"]),
+[data-better-ymusic-centered], [data-better-ymusic-centered] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root, body, :is(button, [role="button"], input[type="range"], [role="slider"], [class*="Slider"], [class*="slider"]) {
+  --ym-controls-color-primary-default-enabled: #fff !important;
+  --ym-controls-color-primary-default-hovered: #f2f2f2 !important;
+  --ym-controls-color-primary-default-pressed: #ddd !important;
+  --ym-controls-color-primary-outline-selected_stroke: #fff !important;
+}
+
+:is(button, [role="button"], input[type="range"], [role="slider"], [class*="Slider"], [class*="slider"]) {
+  --ym-logo-color-primary-player: #fff !important;
+  --ym-logo-color-primary-variant: #fff !important;
+  --ym-logo-color-primary-text: #fff !important;
+}
+
+input[type="range"] {
+  accent-color: white;
+}

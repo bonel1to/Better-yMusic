@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Better yMusic",
+  "version": "0.1.0",
+  "description": "Редизайн Яндекс Музыки",
+  "background": { "service_worker": "lyrics-worker.js" },
+  "host_permissions": [
+    "https://lrclib.net/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.yandex.ru/*"
+      ],
+      "css": [
+        "my-wave.css",
+        "fullscreen-player.css",
+        "lyrics.css",
+        "typography.css"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "player.js",
+        "lyrics.js",
+        "fullscreen-player.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Inter.ttf",
+        "fonts/Inter-Italic.ttf"
+      ],
+      "matches": [
+        "https://music.yandex.ru/*"
+      ]
+    }
+  ]
+}
